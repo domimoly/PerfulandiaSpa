@@ -31,13 +31,13 @@ public class InventarioService {
         log.info("Crear registro de inventario", keyValue("Producto ID", dto.getProducto()), keyValue("Sucursal ID", dto.getSucursal()));
 
         var productoR = productoClient.obtenerProducto(dto.getProducto(), token);
-        if (productoR == null) throw new RuntimeException("Producto no existe");
+        if (productoR == null) throw new EntityNotFoundException("Producto no existe");
 
         var sucursalR = sucursalClient.obtenerSucursal(dto.getSucursal(), token);
-        if (sucursalR == null) throw new RuntimeException("Sucursal no existe");
+        if (sucursalR == null) throw new EntityNotFoundException("Sucursal no existe");
 
         var proveedorR = proveedorClient.obtenerProveedor(dto.getProveedor(), token);
-        if (proveedorR == null) throw new RuntimeException("Proveedor no existe");
+        if (proveedorR == null) throw new EntityNotFoundException("Proveedor no existe");
 
         Inventario inventario = invRepo.save(
             new Inventario(null, dto.getProducto(), dto.getSucursal(), dto.getCantidad(), dto.getStockMinimo(), dto.getFechaInventario(), dto.getProveedor()));
@@ -66,13 +66,13 @@ public class InventarioService {
         log.info("Actualizar inventario", keyValue("id", id));
 
         var productoR = productoClient.obtenerProducto(dto.getProducto(), token);
-        if (productoR == null) throw new RuntimeException("Transacción bloqueada: Producto no existe en los registros");
+        if (productoR == null) throw new EntityNotFoundException("Transacción bloqueada: Producto no existe en los registros");
 
         var sucursalR = sucursalClient.obtenerSucursal(dto.getSucursal(), token);
-        if (sucursalR == null) throw new RuntimeException("Sucursal no existe");
+        if (sucursalR == null) throw new EntityNotFoundException("Sucursal no existe");
 
         var proveedorR = proveedorClient.obtenerProveedor(dto.getProveedor(), token);
-        if (proveedorR == null) throw new RuntimeException("Proveedor no existe");
+        if (proveedorR == null) throw new EntityNotFoundException("Proveedor no existe");
 
         Inventario i = invRepo.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Inventario no encontrado"));

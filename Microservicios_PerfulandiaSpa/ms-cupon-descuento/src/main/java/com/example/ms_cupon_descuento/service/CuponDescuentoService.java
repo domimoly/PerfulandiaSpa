@@ -27,7 +27,7 @@ public class CuponDescuentoService {
         log.info("Crear cupón de descuento", keyValue("Código de Cupón", dto.getCodigo()));
 
         var categoriaR = categoriaClient.obtenerCategoria(dto.getCategoria(), token);
-        if (categoriaR == null) throw new RuntimeException("Categoría no existe");
+        if (categoriaR == null) throw new EntityNotFoundException("Categoría no existe");
 
         CuponDescuento cupon = cuponRepo.save(
             new CuponDescuento(null, dto.getCategoria(), dto.getCodigo(), dto.getPorcentajeDescuento(), dto.getFechaVencimiento(), dto.getActivo()));
@@ -55,7 +55,7 @@ public class CuponDescuentoService {
         log.info("Actualizar cupón", keyValue("id", id));
 
         var categoriaR = categoriaClient.obtenerCategoria(dto.getCategoria(), token);
-        if (categoriaR == null) throw new RuntimeException("Categoría no existe");
+        if (categoriaR == null) throw new EntityNotFoundException("Categoría no existe");
 
         CuponDescuento c = cuponRepo.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Cupón no encontrado"));

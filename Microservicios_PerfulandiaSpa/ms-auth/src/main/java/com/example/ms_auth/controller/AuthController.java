@@ -87,7 +87,7 @@ public class AuthController {
             @io.swagger.v3.oas.annotations.responses.ApiResponse(responseCode = "401", description = "Credenciales inválidas")
     })
     @PostMapping("/refresh")
-    public ResponseEntity<com.example.ms_auth.dto.ApiResponse<AuthResponse>> refresh(@RequestBody RefreshRequest req) {
+    public ResponseEntity<com.example.ms_auth.dto.ApiResponse<AuthResponse>> refresh(@Valid @RequestBody RefreshRequest req) {
 
         AuthResponse res = service.refresh(req.getRefreshToken());
 

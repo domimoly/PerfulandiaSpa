@@ -30,12 +30,12 @@ public class ProveedorService {
 
         var sucursalR = sucursalClient.obtenerSucursal(dto.getSucursal(), token);
         if (sucursalR == null) {
-            throw new RuntimeException("Sucursal no existe");
+            throw new EntityNotFoundException("Sucursal no existe");
         }
 
         var productoR = productoClient.obtenerProducto(dto.getProducto(), token);
         if (productoR == null) {
-            throw new RuntimeException("Producto no existe");
+            throw new EntityNotFoundException("Producto no existe");
         }
         Proveedor p = proveedorRepo.save(new Proveedor(null, dto.getNombre(), dto.getEmail(), dto.getTelefono(), dto.getDireccion(), dto.getSucursal(), dto.getProducto()));
         return mapToResponse(p, token);
@@ -62,12 +62,12 @@ public class ProveedorService {
 
         var sucursalR = sucursalClient.obtenerSucursal(dto.getSucursal(), token);
         if (sucursalR == null) {
-            throw new RuntimeException("Sucursal no existe");
+            throw new EntityNotFoundException("Sucursal no existe");
         }
 
         var productoR = productoClient.obtenerProducto(dto.getProducto(), token);
         if (productoR == null) {
-            throw new RuntimeException("Producto no existe");
+            throw new EntityNotFoundException("Producto no existe");
         }
 
         Proveedor p = proveedorRepo.findById(id)

@@ -1,7 +1,10 @@
 package com.example.ms_proveedor.client;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.reactive.function.client.WebClientResponseException;
+import reactor.core.publisher.Mono;
 
 import com.example.ms_proveedor.dto.ApiResponse;
 import com.example.ms_proveedor.dto.SucursalResponse;
@@ -14,14 +17,16 @@ public class SucursalClient {
 
     private final WebClient webClient;
 
-    private final String BASE_URL = "http://localhost:8093/api/v2/sucursales/";
+    @Value("${servicios.sucursal}")
+    private String url;
 
     public SucursalResponse obtenerSucursal(Long id, String token) {
         ApiResponse<SucursalResponse> response = webClient.get()
-                .uri(BASE_URL + id)
+                .uri(url + "/api/v2/sucursales/" + id)
                 .header("Authorization", token)
                 .retrieve()
                 .bodyToMono(new org.springframework.core.ParameterizedTypeReference<ApiResponse<SucursalResponse>>() {})
+                .onErrorResume(WebClientResponseException.NotFound.class, e -> Mono.empty())
                 .block();
 
         return response != null ? response.getData() : null;

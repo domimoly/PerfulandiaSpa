@@ -23,6 +23,10 @@ server:
 jwt:
   secret: ${JWT_SECRET}
 
+servicios:
+  producto: ${PRODUCTO_URL:http://localhost:8090}
+  sucursal: ${SUCURSAL_URL:http://localhost:8093}
+
 eureka:
   client:
     service-url:

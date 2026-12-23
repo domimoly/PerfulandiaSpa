@@ -75,7 +75,8 @@ class UsuarioControllerTest {
                 .andExpect(jsonPath("$.message").value("Listado obtenido"))
                 .andExpect(jsonPath("$.data[0].id").value(1))
                 .andExpect(jsonPath("$.data[0].nombre").value("Juan Pérez"))
-                .andExpect(jsonPath("$.data[0].username").value("juanp"));
+                .andExpect(jsonPath("$.data[0].username").value("juanp"))
+                .andExpect(jsonPath("$.data[0].password").doesNotExist());
     }
 
     @Test
@@ -97,7 +98,8 @@ class UsuarioControllerTest {
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.message").value("Usuario obtenido"))
                 .andExpect(jsonPath("$.data.id").value(1))
-                .andExpect(jsonPath("$.data.email").value("juan@perfulandia.cl"));
+                .andExpect(jsonPath("$.data.email").value("juan@perfulandia.cl"))
+                .andExpect(jsonPath("$.data.password").doesNotExist());
     }
 
     @Test

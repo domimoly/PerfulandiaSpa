@@ -253,6 +253,7 @@ services:
       DB_USER: appuser
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       EUREKA_URL: http://ms-eureka:8761/eureka/
     depends_on:
       - mysql-auth
@@ -274,6 +275,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      USUARIO_URL: http://ms-usuario:8095
     depends_on:
       - mysql-cliente
       - ms-eureka
@@ -334,6 +336,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      CATEGORIA_URL: http://ms-categoria:8084
     depends_on:
       - mysql-producto
       - ms-eureka
@@ -355,6 +358,8 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      PRODUCTO_URL: http://ms-producto:8090
+      SUCURSAL_URL: http://ms-sucursal:8093
     depends_on:
       - mysql-proveedor
       - ms-eureka
@@ -377,6 +382,9 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      PRODUCTO_URL: http://ms-producto:8090
+      PROVEEDOR_URL: http://ms-proveedor:8091
+      SUCURSAL_URL: http://ms-sucursal:8093
     depends_on:
       - mysql-inventario
       - ms-eureka
@@ -400,6 +408,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      CATEGORIA_URL: http://ms-categoria:8084
     depends_on:
       - mysql-cupon
       - ms-eureka
@@ -461,6 +470,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      USUARIO_URL: http://ms-usuario:8095
     depends_on:
       - mysql-resena
       - ms-eureka
@@ -481,6 +491,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       JWT_SECRET: ${JWT_SECRET}
       EUREKA_URL: http://ms-eureka:8761/eureka/
+      CLIENTE_URL: http://ms-cliente:8085
     depends_on:
       - mysql-ticket
       - ms-eureka

@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -14,7 +15,7 @@ import com.example.ms_inventario.dto.ApiResponse;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    // 🔴 VALIDACIONES (@Valid)
+    // VALIDACIONES (@Valid)
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Object>> handleValidation(MethodArgumentNotValidException ex) {
 
@@ -32,7 +33,18 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // 🔎 404
+    // 403
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<Object>> handleForbidden(AccessDeniedException ex) {
+        return ResponseEntity.status(403).body(
+                ApiResponse.builder()
+                        .success(false)
+                        .message("Acceso denegado")
+                        .build()
+        );
+    }
+
+    // 404
     @ExceptionHandler(RuntimeException.class)
     public ResponseEntity<ApiResponse<Object>> handleNotFound(RuntimeException ex) {
         return ResponseEntity.status(404).body(
@@ -53,7 +65,7 @@ public class GlobalExceptionHandler {
         );
     }
 
-    // 💥 500
+    // 500
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleGeneral(Exception ex) {
         return ResponseEntity.status(500).body(

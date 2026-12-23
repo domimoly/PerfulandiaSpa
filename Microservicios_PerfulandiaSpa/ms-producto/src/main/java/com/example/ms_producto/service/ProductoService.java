@@ -26,7 +26,7 @@ public class ProductoService {
         log.info("Crear producto", keyValue("Nombre de Producto", dto.getNombre()));
 
         var categoriaR = categoriaClient.obtenerCategoria(dto.getCategoria(), token);
-        if (categoriaR == null) throw new RuntimeException("Categoría no existe");
+        if (categoriaR == null) throw new EntityNotFoundException("Categoría no existe");
 
         Producto p = productoRepo.save(
             new Producto(null, dto.getNombre(), dto.getDescripcion(), dto.getPrecio(), dto.getCantidad(), dto.getCategoria()));
@@ -53,7 +53,7 @@ public class ProductoService {
         log.info("Actualizar producto", keyValue("id", id));
 
         var categoriaR = categoriaClient.obtenerCategoria(dto.getCategoria(), token);
-        if (categoriaR == null) throw new RuntimeException("Categoría no existe");
+        if (categoriaR == null) throw new EntityNotFoundException("Categoría no existe");
 
         Producto p = productoRepo.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Producto no encontrado"));

@@ -2,6 +2,7 @@ package com.example.ms_auth.exception;
 
 import com.example.ms_auth.dto.ApiResponse;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -51,6 +52,17 @@ public class GlobalExceptionHandler {
                 ApiResponse.builder()
                         .success(false)
                         .message("Credenciales inválidas")
+                        .build()
+        );
+    }
+
+    // 409 (username repetido)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDuplicado(DataIntegrityViolationException ex) {
+        return ResponseEntity.status(409).body(
+                ApiResponse.builder()
+                        .success(false)
+                        .message("El username ya está en uso")
                         .build()
         );
     }

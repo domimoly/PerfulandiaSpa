@@ -28,7 +28,7 @@ public class ClienteService {
         var usuario = usuarioClient.obtenerUsuario(dto.getUsuarioId(), token);
 
         if (usuario == null){
-            throw new RuntimeException("Usuario no existe");
+            throw new EntityNotFoundException("Usuario no existe");
         }
 
         Cliente cliente = clienteRepo.save(
@@ -59,7 +59,7 @@ public class ClienteService {
         var usuario = usuarioClient.obtenerUsuario(dto.getUsuarioId(), token);
 
         if (usuario == null){
-            throw new RuntimeException("Usuario no existe");
+            throw new EntityNotFoundException("Usuario no existe");
         }
 
         Cliente c = clienteRepo.findById(id)

@@ -4,6 +4,7 @@ import java.util.Date;
 import java.util.UUID;
 
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -29,13 +30,13 @@ public class AuthService {
     private final AuthenticationManager authManager;
     private final JwtUtil jwtUtil;
 
-    // 🔹 REGISTER
+    // REGISTER
     public AuthResponse register(RegisterRequest req) {
 
         Usuario user = new Usuario();
         user.setUsername(req.getUsername());
         user.setPassword(encoder.encode(req.getPassword()));
-        user.setRole(req.getRole() != null ? req.getRole() : "ROLE_USER");
+        user.setRole("ROLE_USER");
 
         usuarioRepo.save(user);
 
@@ -45,7 +46,7 @@ public class AuthService {
         return new AuthResponse(access, refresh);
     }
 
-    // 🔹 LOGIN
+    // LOGIN
     public AuthResponse login(LoginRequest req) {
 
         authManager.authenticate(
@@ -60,14 +61,14 @@ public class AuthService {
         return new AuthResponse(access, refresh);
     }
 
-    // 🔹 REFRESH
+    // REFRESH
     public AuthResponse refresh(String refreshToken) {
 
         RefreshToken token = refreshRepo.findByToken(refreshToken)
-                .orElseThrow(() -> new RuntimeException("Refresh inválido"));
+                .orElseThrow(() -> new BadCredentialsException("Refresh token inválido"));
 
-        if (!jwtUtil.esValido(refreshToken) || !jwtUtil.esRefreshToken(refreshToken)) {
-            throw new RuntimeException("Refresh token inválido");
+        if (token.getExpiryDate().before(new Date())) {
+            throw new BadCredentialsException("Refresh token vencido");
         }
 
         Usuario user = usuarioRepo.findByUsername(token.getUsername()).get();

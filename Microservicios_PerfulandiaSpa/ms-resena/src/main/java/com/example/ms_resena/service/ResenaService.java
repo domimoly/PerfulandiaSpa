@@ -32,7 +32,7 @@ public class ResenaService {
         var usuario = usuarioClient.obtenerUsuario(dto.getUsuarioId(), token);
 
         if (usuario == null) {
-            throw new RuntimeException("Usuario no existe");
+            throw new EntityNotFoundException("Usuario no existe");
         }
 
         Resena resena = repo.save(
@@ -76,7 +76,7 @@ public class ResenaService {
         var usuario = usuarioClient.obtenerUsuario(dto.getUsuarioId(), token);
 
         if (usuario == null) {
-            throw new RuntimeException("Usuario no existe");
+            throw new EntityNotFoundException("Usuario no existe");
         }
 
         Resena r = repo.findById(id)

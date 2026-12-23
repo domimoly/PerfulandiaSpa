@@ -1,5 +1,6 @@
 package com.example.ms_usuario.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -26,6 +27,8 @@ public class Usuario {
     private String direccion;
     private String telefono;
     private String tipo;
+
+    @JsonIgnore
     private String password;
 
 }

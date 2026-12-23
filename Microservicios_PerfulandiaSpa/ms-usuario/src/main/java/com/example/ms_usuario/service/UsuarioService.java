@@ -1,6 +1,7 @@
 package com.example.ms_usuario.service;
 
 import java.util.List;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.example.ms_usuario.dto.UsuarioDTO;
@@ -18,11 +19,12 @@ import static net.logstash.logback.argument.StructuredArguments.keyValue;
 public class UsuarioService {
 
     private final UsuarioRepository UsuarioRepo;
+    private final PasswordEncoder encoder;
 
     public Usuario crear(UsuarioDTO dto) {
         log.info("Crear Usuario", keyValue("username", dto.getUsername()));
 
-        Usuario u = new Usuario(null, dto.getNombre(), dto.getUsername(), dto.getEmail(), dto.getDireccion(),dto.getTelefono(),dto.getTipo(),dto.getPassword());
+        Usuario u = new Usuario(null, dto.getNombre(), dto.getUsername(), dto.getEmail(), dto.getDireccion(),dto.getTelefono(),dto.getTipo(),encoder.encode(dto.getPassword()));
         return UsuarioRepo.save(u);
     }
     
@@ -49,7 +51,7 @@ public class UsuarioService {
         u.setDireccion(dto.getDireccion());
         u.setTelefono(dto.getTelefono());
         u.setTipo(dto.getTipo());
-        u.setPassword(dto.getPassword());
+        u.setPassword(encoder.encode(dto.getPassword()));
         return UsuarioRepo.save(u);
 
     }

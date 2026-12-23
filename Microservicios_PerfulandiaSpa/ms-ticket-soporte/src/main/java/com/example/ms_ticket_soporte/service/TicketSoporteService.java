@@ -30,7 +30,7 @@ public class TicketSoporteService {
         var cliente = clienteClient.obtenerCliente(dto.getClienteId(), token);
 
         if (cliente == null) {
-            throw new RuntimeException("Cliente no existe");
+            throw new EntityNotFoundException("Cliente no existe");
         }
 
         TicketSoporte ticket = tsRepo.save(
@@ -65,7 +65,7 @@ public class TicketSoporteService {
         var cliente = clienteClient.obtenerCliente(dto.getClienteId(), token);
 
         if (cliente == null) {
-            throw new RuntimeException("Cliente no existe");
+            throw new EntityNotFoundException("Cliente no existe");
         }
 
         TicketSoporte t = tsRepo.findById(id)

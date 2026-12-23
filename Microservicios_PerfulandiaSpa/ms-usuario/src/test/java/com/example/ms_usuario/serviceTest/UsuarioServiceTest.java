@@ -11,6 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +25,9 @@ class UsuarioServiceTest {
 
     @Mock
     private UsuarioRepository repo;
+
+    @Mock
+    private PasswordEncoder encoder;
 
     @InjectMocks
     private UsuarioService service;
@@ -122,6 +126,22 @@ class UsuarioServiceTest {
         assertEquals("Carlos Rojas", resultado.getNombre());
 
         verify(repo).save(any(Usuario.class));
+    }
+
+    @Test
+    void deberiaGuardarPasswordCifrada() {
+
+        UsuarioDTO dto = new UsuarioDTO();
+        dto.setUsername("carlosr");
+        dto.setPassword("1234");
+
+        when(encoder.encode("1234")).thenReturn("cifrada");
+        when(repo.save(any(Usuario.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        Usuario resultado = service.crear(dto);
+
+        assertEquals("cifrada", resultado.getPassword());
     }
 
     @Test

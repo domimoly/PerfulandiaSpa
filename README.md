@@ -108,7 +108,7 @@ Los 12 servicios de negocio tienen las mismas operaciones:
 | `ms-ticket-soporte` | <http://localhost:8094/swagger-ui.html> |
 | `ms-usuario` | <http://localhost:8095/swagger-ui.html> |
 
-Para probar endpoints protegidos: `POST /auth/register` o `POST /auth/login` en `ms-auth` entrega el token, que se envía en el encabezado `Authorization: Bearer <token>`. El mismo token sirve en todos los servicios y dura 1 hora.
+Para probar endpoints protegidos: `POST /auth/register` o `POST /auth/login` en `ms-auth` entrega el token, que se envía en el encabezado `Authorization: Bearer <token>`. El mismo token sirve en todos los servicios y dura 1 hora; `POST /auth/refresh` lo renueva durante 24 horas sin volver a iniciar sesión.
 
 ## Roles
 
@@ -119,13 +119,15 @@ Para probar endpoints protegidos: `POST /auth/register` o `POST /auth/login` en 
 
 Solo `/auth/**` y Swagger se pueden usar sin token.
 
+Toda cuenta que se registra queda con rol **USER**. La cuenta `admin` se crea al iniciar `ms-auth`, con la contraseña que se escribe en `ADMIN_PASSWORD`.
+
 ## Secretos
 
-No se guardan en el repositorio. Las claves de las bases de datos y la que firma los tokens (`JWT_SECRET`, la misma para los 13 servicios) se escriben en un archivo `.env`, que se crea a partir de `.env.example`.
+No se guardan en el repositorio. Las claves de las bases de datos, la que firma los tokens (`JWT_SECRET`, la misma para los 13 servicios) y la contraseña de la cuenta `admin` (`ADMIN_PASSWORD`) se escriben en un archivo `.env`, que se crea a partir de `.env.example`.
 
 ## Pruebas
 
-Los 12 servicios de negocio tienen pruebas con JUnit y Mockito, separadas en tres capas:
+Los 12 servicios de negocio tienen pruebas con JUnit y Mockito, separadas en tres capas. `ms-auth` prueba el registro y la renovación de la sesión.
 
 | Capa | Qué prueba |
 |---|---|
@@ -133,7 +135,7 @@ Los 12 servicios de negocio tienen pruebas con JUnit y Mockito, separadas en tre
 | Repositorio | La persistencia, con una base H2 en memoria |
 | Controlador | Los endpoints, con MockMvc |
 
-En total son 210 pruebas en los 15 proyectos. Se ejecutan en la carpeta de cada servicio y dejan el informe de cobertura de JaCoCo en `target/site/jacoco/index.html`:
+En total son 215 pruebas en los 15 proyectos. Se ejecutan en la carpeta de cada servicio y dejan el informe de cobertura de JaCoCo en `target/site/jacoco/index.html`:
 
 ```powershell
 cd Microservicios_PerfulandiaSpa\ms-categoria
@@ -146,7 +148,7 @@ La prueba que arranca el servicio completo necesita MySQL encendido y la variabl
 
 Requisitos: Docker Desktop en ejecución y JDK 17 o superior. Los comandos son de PowerShell.
 
-**1. Clonar el repositorio y crear el `.env`** con claves propias:
+**1. Clonar el repositorio y crear el `.env`** con claves propias (`JWT_SECRET` necesita al menos 32 caracteres):
 
 ```powershell
 git clone https://github.com/domimoly/PerfulandiaSpa.git
@@ -174,12 +176,6 @@ docker compose up -d --build
 | Ver los mensajes de un servicio | `docker compose logs ms-auth --tail 50` |
 | Apagar todo y conservar los datos | `docker compose down` |
 | Apagar todo y borrar los datos | `docker compose down -v` |
-
-## Limitaciones conocidas
-
-- Los servicios que consultan a otros usan direcciones `localhost`, así que esas consultas funcionan al ejecutarlos sin Docker, pero no entre contenedores.
-- `POST /auth/refresh` todavía no renueva la sesión: al vencer el token hay que volver a iniciar sesión.
-- El registro acepta el rol que se envía; falta que solo un administrador pueda asignarlo.
 
 ## Stack tecnológico
 
