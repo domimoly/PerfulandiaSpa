@@ -40,7 +40,7 @@ La arquitectura centraliza el acceso a todos los servicios a través de un **API
 
 ## Rutas Principales del Gateway
 
-Todas las solicitudes pasan por `http://localhost:8080` y se enrutan automáticamente vía Eureka:
+Todas las solicitudes pasan por `http://localhost:8082` y se enrutan automáticamente vía Eureka:
 
 | Ruta | Microservicio destino |
 |---|---|
@@ -106,15 +106,17 @@ target/site/jacoco/index.html
 
 ## Instrucciones de Ejecución (Docker)
 
-### 5.1 Ejecución con Docker / Docker Compose (recomendado)
-
-1. Clonar el repositorio.
-2. Asegurarse de tener **Docker Desktop** instalado y en ejecución.
-3. Generar el `.jar` de cada microservicio:
-   ```bash
-   ./mvnw clean package -DskipTests
+1. Clonar el repositorio y tener **Docker Desktop** en ejecución. Para compilar se necesita JDK 17 o superior.
+2. Entrar a la carpeta de los microservicios y crear el archivo `.env` con claves propias, a partir del ejemplo:
+   ```powershell
+   cd Microservicios_PerfulandiaSpa
+   Copy-Item .env.example .env
    ```
-4. Desde la raíz del proyecto (donde está `docker-compose.yml`), levantar toda la arquitectura:
+3. Generar el `.jar` de cada microservicio:
+   ```powershell
+   Get-ChildItem -Directory ms-* | ForEach-Object { Push-Location $_; .\mvnw.cmd -q clean package -DskipTests; Pop-Location }
+   ```
+4. En esa misma carpeta, levantar toda la arquitectura:
    ```bash
    docker compose up --build
    ```
@@ -129,8 +131,10 @@ target/site/jacoco/index.html
    docker compose down
    ```
 
+Las claves de las bases de datos y la que firma los tokens (`JWT_SECRET`) no están en el repositorio. Para ejecutar un servicio sin Docker hay que definir `JWT_SECRET` como variable de entorno.
+
 ---
 
-## Stack Tecnológico utilizado para el desarrollo del proyecto:
+## Stack tecnológico
 
 Spring Boot · MySQL · Maven · Docker · Eureka · Spring Cloud Gateway · JUnit · Mockito · Postman · Swagger/OpenAPI
